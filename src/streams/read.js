@@ -1,5 +1,11 @@
+import { createReadStream } from "node:fs";
+import path from "node:path";
+
 const read = async () => {
-  // Write your code here
+  const filePath = path.resolve(import.meta.dirname, "files", "fileToRead.txt");
+  const stream = createReadStream(filePath);
+
+  stream.pipe(process.stdout);
 };
 
 await read();
